@@ -61,8 +61,16 @@ def append_column(X, col):
 
     return out.T
 
-# Step 6 - one_hot_encode (not yet solved)
-# TODO: implement
+# Step 6 - one_hot_encode
+def one_hot_encode(labels):
+    uni = np.unique(labels).tolist()
+    out = np.zeros((len(labels), len(uni))) 
+    
+    labels = [uni.index(label) for label in labels]
+    for i in range(len(out)):
+        out[i][labels[i]] = 1
+        
+    return out
 
 # Step 7 - fit_standardizer (not yet solved)
 # TODO: implement
