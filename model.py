@@ -84,8 +84,10 @@ def fit_standardizer(X):
 def apply_standardizer(X, mean, std):
     return (X - mean) / std
 
-# Step 9 - add_bias_column (not yet solved)
-# TODO: implement
+# Step 9 - add_bias_column
+def add_bias_column(X):
+    ones = np.ones((X.shape[0], 1))
+    return np.concatenate((ones, X), axis=1)
 
 # Step 10 - make_shuffled_indices (not yet solved)
 # TODO: implement
