@@ -40,8 +40,14 @@ def compute_iqr_bounds(X, k=1.5):
     
     return lower, upper
 
-# Step 3 - clip_columns (not yet solved)
-# TODO: implement
+# Step 3 - clip_columns
+def clip_columns(X, lower, upper):
+    X = np.copy(X.T)
+
+    for i in range(len(X)):
+        X[i] = np.array([max(min(scal,upper[i]), lower[i]) for scal in X[i]])
+
+    return X.T
 
 # Step 4 - make_ratio_feature (not yet solved)
 # TODO: implement
