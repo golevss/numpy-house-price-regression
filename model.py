@@ -54,8 +54,12 @@ def make_ratio_feature(numerator, denominator, eps=1e-8):
     out = np.array([num/(eps + den) for num, den in zip(numerator, denominator)])
     return out
 
-# Step 5 - append_column (not yet solved)
-# TODO: implement
+# Step 5 - append_column
+def append_column(X, col):
+    out = np.copy(X.T)
+    out = np.vstack((out,col))
+
+    return out.T
 
 # Step 6 - one_hot_encode (not yet solved)
 # TODO: implement
